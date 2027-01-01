@@ -1,0 +1,43 @@
+Step 1 :- npm init -y
+Instruction :
+ 1. npm init -y krne se project initialize hua or package.json ban gya
+ 2. package.json me "type":"module" add kro for import and export syntax use krne ke liye or agar ye nhi add kiya to require syntax use krna prega
+ 3. src folder bnao current directory me and uske andar sara ts file or application ka code hoga like index.ts
+ 4. ts file run nhi hota hain wo compile hota hain and compile kiya hua code run hota hain to src ke andar sara ts file hoga uske liye mujhe ek configration chahiye jo mera sara ts file ko compile kre or dusre folder me compiled file ko store kr de uske liye tsconfig.json file lgega to command use kro tsc --init
+
+Step 2 :- tsc --init
+Instruction :
+ 1. tsc --init krne se tsconfig.json file banega
+ 2. tsconfig.json file me "rootDir": "./src", "outDir": "./dist", ye add kro eska mtlb code compile ke time typescript ka compiler tsconfig ko khojta hain or uske andar rooDir dekhta hain rooDir me jo folder ka nam mentioned hota hain usko compile krke outDir ko dekhta hain outDir me jo folder hota hain wo folder create krta hain or uske compiled kiya hua js code hota hain
+
+Step 3 :- tsc -p .
+Instruction :
+ 1. tsc -p . krne se . ke upar means current directory ke upar tsconfig.json file ko khojega or typescript ka compiler tsconfig ko khojta hain or uske andar rooDir dekhta hain rooDir me jo folder ka nam mentioned hota hain usko compile krke outDir ko dekhta hain outDir me jo folder hota hain wo folder create krta hain or uske compiled kiya hua js code hota hain
+
+Step 4 :- node dist/index.js 
+ Instruction: ye command run krke dekhoye tumhara js code run ho jayega
+
+Step 5 :- npx gitignore Node
+ Instruction : node ke liye gitignore bna dega  
+
+Prolem :- Code ko run krne ke liye bar bar compile krna prega, agar compile krna bhul gya to purana code hi run hoga 
+
+Step 6 :- Solution step 3 and step 4 nhi krke ye kro
+Instruction :
+ 1. run npm i typescript -D , -D meand ye package sirf development ke time use hoga production me nhi jisse bunddle size kam hoga production me that's why esko dev dependency bolte hain
+ 2. run npm i tsc-watch -D , Typescript ko watch krta hain 
+ 3. package.json me script ke andar custom script bnao dev name ka - "dev": "tsc-watch --onSuccess \"node dist/index.js"" eska mtlb tsc code ko watch kro or sath sath compile kro or agar compile success hua to \"node dist/index.js" esko run kro ( src ke andar kuch changes hus to compile kro fir run kro or agar changes nhi hain src me to run kro direct )
+
+Problem :- Express ka code, developer ne ts me likha ho ya js me production me to js ka code hi hain and agar express install kiye to usko humm js file me use kr payenge ts file me nhi ts file me use krne ke liye express ka type chahiye 
+
+Step 7 :- Solution
+Instruction :
+ 1. run npm i express for production
+ 2. run npm i @types/express -D esse express ka type mill jayega for development ke liye
+ 3. run npm i @types/node -D esse node ke inbuild packages ka bhi type mil jata hain
+
+
+Step 8 :-
+Instruction :
+ 1. src folder ke andar ek app folder bnao jiske andar application code hoga
+ 2. app folder ke andar index.js file bnao jiske andar express server banega

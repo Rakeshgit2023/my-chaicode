@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkboxes</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: system-ui, sans-serif;
+        background: #f5f4f0;
+        color: #1a1a18;
+        min-height: 100vh;
+        padding: 2rem 1.5rem;
+      }
+
+      .header {
+        margin-bottom: 1.5rem;
+      }
+      .header h1 {
+        font-size: 22px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .header p {
+        font-size: 14px;
+        color: #5f5e5a;
+      }
+
+      .stats {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 1.5rem;
+      }
+      .stat {
+        background: #fff;
+        border-radius: 8px;
+        border: 0.5px solid rgba(0, 0, 0, 0.12);
+        padding: 10px 16px;
+        flex: 1;
+      }
+      .stat-label {
+        font-size: 12px;
+        color: #888780;
+        margin-bottom: 2px;
+      }
+      .stat-value {
+        font-size: 22px;
+        font-weight: 500;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .btn {
+        background: transparent;
+        border: 0.5px solid rgba(0, 0, 0, 0.25);
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-size: 13px;
+        color: #1a1a18;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .btn:hover {
+        background: #eae9e5;
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .progress-wrap {
+        flex: 1;
+        min-width: 120px;
+      }
+      .progress-bar-bg {
+        background: #e0dfd9;
+        border-radius: 99px;
+        height: 6px;
+        overflow: hidden;
+      }
+      .progress-bar-fill {
+        height: 100%;
+        background: #534ab7;
+        border-radius: 99px;
+        transition: width 0.2s ease;
+        width: 0%;
+      }
+
+      #container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+        gap: 8px;
+      }
+
+      .cb-wrap {
+        position: relative;
+      }
+      .cb-wrap input[type="checkbox"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .cb-tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 42px;
+        border-radius: 8px;
+        border: 0.5px solid rgba(0, 0, 0, 0.12);
+        background: #fff;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+        font-size: 11px;
+        font-weight: 500;
+        color: #888780;
+        user-select: none;
+      }
+      .cb-tile:hover {
+        border-color: #534ab7;
+      }
+
+      .cb-check {
+        display: none;
+        color: #534ab7;
+        font-size: 18px;
+      }
+      .cb-num {
+        display: block;
+      }
+
+      .cb-wrap input:checked + .cb-tile {
+        background: #eeedfe;
+        border-color: #534ab7;
+        color: #3c3489;
+      }
+      .cb-wrap input:checked + .cb-tile .cb-check {
+        display: flex;
+      }
+      .cb-wrap input:checked + .cb-tile .cb-num {
+        display: none;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #1a1a18;
+          color: #f0efe9;
+        }
+        .stat {
+          background: #2c2c2a;
+          border-color: rgba(255, 255, 255, 0.1);
+        }
+        .stat-label {
+          color: #888780;
+        }
+        .btn {
+          color: #f0efe9;
+          border-color: rgba(255, 255, 255, 0.2);
+        }
+        .btn:hover {
+          background: #2c2c2a;
+        }
+        .progress-bar-bg {
+          background: #444441;
+        }
+        .progress-bar-fill {
+          background: #afa9ec;
+        }
+        .cb-tile {
+          background: #2c2c2a;
+          border-color: rgba(255, 255, 255, 0.1);
+          color: #888780;
+        }
+        .cb-tile:hover {
+          border-color: #afa9ec;
+        }
+        .cb-wrap input:checked + .cb-tile {
+          background: #26215c;
+          border-color: #afa9ec;
+          color: #cecbf6;
+        }
+        .cb-check {
+          color: #afa9ec;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Checkboxes</h1>
+      <p>A tiny playground of clickable squares. Tick away.</p>
+    </div>
+
+    <div id="container"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+      const container = document.getElementById("container");
+      socket.on("server:error", (data) => {
+        const errorMessage = data.error;
+
+        const toast = document.createElement("div");
+        toast.textContent = errorMessage;
+        toast.style.cssText = `
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    background: #c0392b; color: #fff;
+    padding: 10px 16px; border-radius: 8px;
+    font-size: 13px; z-index: 9999;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  `;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      });
+      socket.on("server:checkbox:change", (data) => {
+        const { index, checked } = data;
+        const input = document.getElementById(`checkbox-${index}`);
+        if (input) {
+          input.checked = checked;
+        }
+      });
+
+      async function fetchStateFromServer() {
+        while (container.firstChild) {
+          container.removeChild(container.firstChild);
+        }
+        const response = await fetch("/checkboxes", { method: "GET" });
+        const data = await response.json();
+        data.checkboxes.forEach((checked, index) => {
+          const wrap = document.createElement("div");
+          wrap.className = "cb-wrap";
+
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.id = `checkbox-${index}`;
+          input.checked = checked;
+
+          const tile = document.createElement("label");
+          tile.htmlFor = `checkbox-${index}`;
+          tile.className = "cb-tile";
+          tile.innerHTML = `<span class="cb-num">${index + 1}</span><i class="ti ti-check cb-check"></i>`;
+
+          wrap.appendChild(input);
+          wrap.appendChild(tile);
+          container.appendChild(wrap);
+
+          input.addEventListener("change", (event) => {
+            const checked = event.target.checked;
+            socket.emit("client:checkbox:change", { index, checked });
+            fetchStateFromServer();
+          });
+        });
+      }
+      window.addEventListener("load", async () => {
+        fetchStateFromServer();
+      });
+    </script>
+  </body>
+</html>

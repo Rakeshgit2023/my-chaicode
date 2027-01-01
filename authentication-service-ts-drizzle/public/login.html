@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0d0d0d;
+        --surface: #161616;
+        --border: #2a2a2a;
+        --text: #f0ede8;
+        --muted: #6b6b6b;
+        --accent: #c8a96e;
+        --accent-dim: #8a7249;
+        --error: #e05c5c;
+        --radius: 6px;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 300;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+      }
+
+      /* Background grain */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .card {
+        position: relative;
+        z-index: 1;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2.5rem 2rem;
+        width: 100%;
+        max-width: 400px;
+        animation: fadeUp 0.4s ease both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .logo {
+        font-family: "DM Serif Display", serif;
+        font-size: 1.6rem;
+        color: var(--accent);
+        margin-bottom: 0.25rem;
+        letter-spacing: -0.5px;
+      }
+
+      .subtitle {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 2rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .divider {
+        height: 1px;
+        background: var(--border);
+        margin-bottom: 2rem;
+      }
+
+      .client-badge {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        background: #1e1e1e;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 1.75rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .client-badge.visible {
+        display: flex;
+      }
+
+      .client-badge span {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .client-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+
+      label {
+        display: block;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.4rem;
+      }
+
+      .field {
+        margin-bottom: 1.25rem;
+      }
+
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        background: #1a1a1a;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        padding: 0.65rem 0.85rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      input:focus {
+        border-color: var(--accent-dim);
+      }
+
+      input::placeholder {
+        color: var(--muted);
+      }
+
+      .btn {
+        width: 100%;
+        background: var(--accent);
+        color: #0d0d0d;
+        border: none;
+        border-radius: var(--radius);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        padding: 0.75rem;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        transition:
+          opacity 0.2s,
+          transform 0.15s;
+        text-transform: uppercase;
+      }
+
+      .btn:hover {
+        opacity: 0.88;
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .error-box {
+        display: none;
+        background: #2a1515;
+        border: 1px solid #5c2020;
+        border-radius: var(--radius);
+        color: var(--error);
+        font-size: 0.8rem;
+        padding: 0.6rem 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .error-box.visible {
+        display: block;
+      }
+
+      .footer-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .footer-link a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .footer-link a:hover {
+        text-decoration: underline;
+      }
+
+      .spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid #0d0d0d4a;
+        border-top-color: #0d0d0d;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="logo">AuthService</div>
+      <div class="subtitle">Secure Sign In</div>
+      <div class="divider"></div>
+
+      <div class="client-badge" id="clientBadge">
+        <div class="client-dot"></div>
+        Authorizing: <span id="clientName"></span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="••••••••"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button class="btn" type="submit" id="submitBtn">Sign In</button>
+
+        <div class="error-box" id="errorBox"></div>
+      </form>
+
+      <div class="footer-link">
+        <a href="/forgot-password.html">Forgot password?</a>
+        &nbsp;·&nbsp;
+        <a href="/oauth/register">Create account</a>
+      </div>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const clientId = params.get("client_id");
+      const redirectUri = params.get("redirect_uri");
+
+      // Client badge dikhao agar client_id hai
+      if (clientId) {
+        document.getElementById("clientBadge").classList.add("visible");
+        document.getElementById("clientName").textContent = redirectUri;
+      }
+
+      const form = document.getElementById("loginForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const errorBox = document.getElementById("errorBox");
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add("visible");
+      }
+
+      function hideError() {
+        errorBox.classList.remove("visible");
+      }
+
+      function setLoading(loading) {
+        submitBtn.disabled = loading;
+        submitBtn.innerHTML = loading
+          ? '<span class="spinner"></span>Signing in...'
+          : "Sign In";
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideError();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!email || !password) {
+          showError("Email aur password dono required hain");
+          return;
+        }
+
+        // OIDC flow — client_id aur redirect_uri chahiye
+        if (!clientId || !redirectUri) {
+          showError("Invalid authorization request");
+          return;
+        }
+
+        setLoading(true);
+
+        try {
+          // Step 1: Login → get code
+          const res = await fetch("/oauth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email,
+              password,
+              client_id: clientId,
+              redirect_uri: redirectUri,
+            }),
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            showError(data.message ?? "Login failed");
+            return; // ✅ Stops here if login fails — token call never runs
+          }
+
+          // ✅ Make sure code actually exists before calling /oauth/token
+          const code = data?.data?.code;
+          if (!code) {
+            showError("Authorization code missing in response");
+            return;
+          }
+
+          // Step 2: Exchange code → token
+          const codeRes = await fetch("/oauth/token", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              grant_type: "authorization_code",
+              code: code,
+              redirect_uri: redirectUri,
+              client_id: clientId,
+              client_secret:
+                "a281ed2de5c13d0a7d73a1d53b87fd54b37b0fdac28cc29ef215a7296f47cfbd",
+            }),
+          });
+
+          const codeData = await codeRes.json();
+
+          if (!codeRes.ok) {
+            showError(codeData.message ?? "Token exchange failed"); // ✅ Fixed: was data.message
+            return;
+          }
+
+          console.log("Token response:", codeData);
+          localStorage.setItem("access_token", codeData.data.access_token);
+          localStorage.setItem("refresh_token", codeData.data.refresh_token);
+          window.location.href = "/oauth/dashboard";
+        } catch (err) {
+          showError("Server se connect nahi ho pa raha. Dobara try karo.");
+        } finally {
+          setLoading(false);
+        }
+      });
+    </script>
+  </body>
+</html>

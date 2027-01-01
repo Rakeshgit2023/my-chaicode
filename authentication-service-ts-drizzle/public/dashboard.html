@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0d0d0d;
+        --surface: #161616;
+        --surface2: #1c1c1c;
+        --border: #2a2a2a;
+        --text: #f0ede8;
+        --muted: #6b6b6b;
+        --accent: #c8a96e;
+        --accent-dim: #8a7249;
+        --error: #e05c5c;
+        --radius: 8px;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 300;
+        min-height: 100vh;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Navbar */
+      nav {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 2rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .nav-logo {
+        font-family: "DM Serif Display", serif;
+        font-size: 1.3rem;
+        color: var(--accent);
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-name {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .btn-logout {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        border-radius: var(--radius);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.78rem;
+        padding: 0.4rem 0.85rem;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .btn-logout:hover {
+        border-color: var(--error);
+        color: var(--error);
+      }
+
+      /* Main */
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem;
+        animation: fadeUp 0.4s ease both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .welcome {
+        margin-bottom: 2rem;
+      }
+
+      .welcome h1 {
+        font-family: "DM Serif Display", serif;
+        font-size: 2rem;
+        font-weight: 400;
+        color: var(--text);
+        margin-bottom: 0.25rem;
+      }
+
+      .welcome h1 span {
+        color: var(--accent);
+      }
+
+      .welcome p {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      /* Cards */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+      }
+
+      .card-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.5rem;
+      }
+
+      .card-value {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--text);
+        word-break: break-all;
+      }
+
+      .card-value.accent {
+        color: var(--accent);
+      }
+
+      .badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 0.2rem 0.6rem;
+        border-radius: 100px;
+        font-weight: 500;
+      }
+
+      .badge-verified {
+        background: #152a15;
+        color: #5cb85c;
+        border: 1px solid #205c20;
+      }
+
+      .badge-unverified {
+        background: #2a1515;
+        color: var(--error);
+        border: 1px solid #5c2020;
+      }
+
+      .badge-role {
+        background: #1e1a12;
+        color: var(--accent);
+        border: 1px solid var(--accent-dim);
+      }
+
+      /* Token section */
+      .section-title {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+      }
+
+      .token-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        margin-bottom: 1rem;
+        position: relative;
+      }
+
+      .token-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+      }
+
+      .token-value {
+        font-size: 0.75rem;
+        color: var(--muted);
+        word-break: break-all;
+        line-height: 1.5;
+        font-family: monospace;
+      }
+
+      .copy-btn {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        color: var(--muted);
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+        cursor: pointer;
+        transition: color 0.2s;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .copy-btn:hover {
+        color: var(--accent);
+      }
+
+      /* Loading */
+      .loading {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+        padding: 3rem 0;
+      }
+
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--border);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      #content {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-logo">AuthService</div>
+      <div class="nav-right">
+        <span class="user-name" id="navName">...</span>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </nav>
+
+    <main>
+      <div class="loading" id="loadingEl">
+        <div class="spinner"></div>
+        Loading...
+      </div>
+
+      <div id="content">
+        <div class="welcome">
+          <h1>Welcome back, <span id="firstName">—</span></h1>
+          <p id="subtext">Tumhara account ka overview</p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="card-label">Email</div>
+            <div class="card-value" id="emailVal">—</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Email Status</div>
+            <div class="card-value" id="emailVerified">—</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Role</div>
+            <div class="card-value" id="roleVal">—</div>
+          </div>
+        </div>
+
+        <div class="section-title">Tokens</div>
+
+        <div class="token-box">
+          <div class="token-label">Access Token</div>
+          <div class="token-value" id="accessTokenVal">—</div>
+          <button class="copy-btn" onclick="copyText('accessTokenVal')">
+            Copy
+          </button>
+        </div>
+
+        <div class="token-box">
+          <div class="token-label">Refresh Token</div>
+          <div class="token-value" id="refreshTokenVal">—</div>
+          <button class="copy-btn" onclick="copyText('refreshTokenVal')">
+            Copy
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const accessToken = localStorage.getItem("access_token");
+      const refreshToken = localStorage.getItem("refresh_token");
+
+      if (!accessToken) {
+        window.location.href = "/login.html";
+      }
+
+      async function loadUser() {
+        try {
+          const res = await fetch("/api/auth/me", {
+            headers: { Authorization: `Bearer ${accessToken}` },
+          });
+
+          if (res.status === 401) {
+            localStorage.clear();
+            window.location.href = "/login.html";
+            return;
+          }
+
+          const data = await res.json();
+          const user = data.data;
+
+          document.getElementById("firstName").textContent = user.firstName;
+          document.getElementById("navName").textContent =
+            `${user.firstName} ${user.lastName ?? ""}`.trim();
+          document.getElementById("emailVal").textContent = user.email;
+          document.getElementById("roleVal").innerHTML =
+            `<span class="badge badge-role">${user.role}</span>`;
+          document.getElementById("subtext").textContent =
+            `User ID: ${user.id}`;
+
+          const verified = user.emailVerified ?? true;
+          document.getElementById("emailVerified").innerHTML = verified
+            ? `<span class="badge badge-verified">Verified</span>`
+            : `<span class="badge badge-unverified">Not Verified</span>`;
+
+          document.getElementById("accessTokenVal").textContent = accessToken;
+          document.getElementById("refreshTokenVal").textContent =
+            refreshToken ?? "—";
+
+          document.getElementById("loadingEl").style.display = "none";
+          document.getElementById("content").style.display = "block";
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      document
+        .getElementById("logoutBtn")
+        .addEventListener("click", async () => {
+          try {
+            await fetch("/api/auth/logout", {
+              headers: { Authorization: `Bearer ${accessToken}` },
+            });
+          } catch {}
+          localStorage.clear();
+          window.location.href = "/login.html";
+        });
+
+      function copyText(id) {
+        const text = document.getElementById(id).textContent;
+        navigator.clipboard.writeText(text);
+      }
+
+      loadUser();
+    </script>
+  </body>
+</html>
